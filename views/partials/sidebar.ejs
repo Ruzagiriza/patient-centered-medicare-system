@@ -1,0 +1,61 @@
+<div class="sidebar">
+
+<% if(user.role==="admin"){ %>
+
+<h3>Administrator</h3>
+
+<a href="/admin">🏠 Dashboard</a>
+
+<a href="/admin/users">👥 Users</a>
+
+<a href="/admin/doctor/add">👨‍⚕️ Add Doctor</a>
+
+<a href="/admin/delivery/add">🚚 Delivery Company</a>
+
+<% } %>
+
+<% if(user.role==="patient"){ %>
+
+<h3>Patient</h3>
+
+<a href="/patient">🏠 Dashboard</a>
+
+<a href="/patient/profile">👤 Profile</a>
+
+<a href="/patient/medical-profile">❤️ Medical Profile</a>
+
+<a href="/patient/conditions">🩺 Conditions</a>
+
+<% } %>
+
+<% if(user.role==="doctor"){ %>
+
+<h3>Doctor</h3>
+
+<a href="/doctor">🏠 Dashboard</a>
+
+<a href="/doctor/patients">👥 Patients</a>
+
+<% } %>
+
+<% if(user.role==="delivery"){ %>
+
+<h3>Delivery Company</h3>
+
+<a href="/delivery">🏠 Dashboard</a>
+
+<a href="#">📦 Deliveries</a>
+
+<% } %>
+
+<hr>
+
+<a href="/logout">
+
+🚪 Logout
+
+</a>
+
+</div>
+
+<div class="content">
