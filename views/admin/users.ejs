@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>User Management</title>
+
+<link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Patient-Centered Medicare System</h2>
+
+<div class="user">
+
+Administrator
+
+</div>
+
+</div>
+
+<div class="dashboard-container">
+
+<div class="sidebar">
+
+<h3>Administrator</h3>
+
+<a href="/admin">Dashboard</a>
+
+<a href="/admin/users">Users</a>
+
+<a href="/logout">Logout</a>
+
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<h2>User Management</h2>
+
+<br>
+
+<a class="action-btn" href="/admin/doctor/add">
+
+➕ Add Doctor
+
+</a>
+
+<a class="action-btn" href="/admin/delivery/add">
+
+➕ Add Delivery Company
+
+</a>
+
+<br><br>
+
+<table>
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Role</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+<% users.forEach(user=>{ %>
+
+<tr>
+
+<td><%= user.fullname %></td>
+
+<td><%= user.email %></td>
+
+<td><%= user.role %></td>
+
+<td><%= user.status %></td>
+
+<td>
+
+<% if(user.status==="Active"){ %>
+
+<a href="/admin/status/<%= user.id %>/Inactive">
+
+Suspend
+
+</a>
+
+<% } else { %>
+
+<a href="/admin/status/<%= user.id %>/Active">
+
+Activate
+
+</a>
+
+<% } %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

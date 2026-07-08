@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>My Conditions</title>
+
+<link rel="stylesheet"
+href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Patient-Centered Medicare System</h2>
+
+<div class="user">
+
+Welcome <%= user.fullname %>
+
+</div>
+
+</div>
+
+<div class="dashboard-container">
+
+<div class="sidebar">
+
+<a href="/patient">🏠 Dashboard</a>
+
+<a href="/patient/profile">👤 Personal Profile</a>
+
+<a href="/patient/medical-profile">❤️ Medical Profile</a>
+
+<a href="/patient/conditions">🩺 My Conditions</a>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<h2>Diagnosed Conditions</h2>
+
+<p>
+
+Please enter all chronic or diagnosed medical conditions.
+
+Your doctor will later create treatment plans based on these conditions.
+
+</p>
+
+<form action="/patient/conditions" method="POST">
+
+<label>Condition</label>
+
+<input
+type="text"
+name="condition_name"
+placeholder="Example: Diabetes"
+required>
+
+<label>Diagnosis Date</label>
+
+<input
+type="date"
+name="diagnosis_date">
+
+<label>Hospital Diagnosed</label>
+
+<input
+type="text"
+name="diagnosed_hospital">
+
+<label>Primary Doctor</label>
+
+<input
+type="text"
+name="primary_doctor">
+
+<label>Additional Notes</label>
+
+<textarea
+name="notes"
+rows="4"></textarea>
+
+<br>
+
+<button class="btn">
+
+Add Condition
+
+</button>
+
+</form>
+
+<hr>
+
+<h3>My Registered Conditions</h3>
+
+<table>
+
+<tr>
+
+<th>Condition</th>
+
+<th>Status</th>
+
+<th>Doctor</th>
+
+</tr>
+
+<% if(conditions.length===0){ %>
+
+<tr>
+
+<td colspan="3">
+
+No conditions added yet.
+
+</td>
+
+</tr>
+
+<% } %>
+
+<% conditions.forEach(condition=>{ %>
+
+<tr>
+
+<td>
+
+<%= condition.condition_name %>
+
+</td>
+
+<td>
+
+<%= condition.status %>
+
+</td>
+
+<td>
+
+<%= condition.primary_doctor %>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

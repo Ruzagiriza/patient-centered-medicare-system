@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Add Delivery Company</title>
+
+<link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Patient-Centered Medicare System</h2>
+
+</div>
+
+<div class="dashboard-container">
+
+<div class="sidebar">
+
+<a href="/admin">Dashboard</a>
+
+<a href="/admin/users">Users</a>
+
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<h2>Create Delivery Company Account</h2>
+
+<form action="/admin/delivery/add" method="POST">
+
+<input
+type="text"
+name="fullname"
+placeholder="Company Name"
+required>
+
+<input
+type="email"
+name="email"
+placeholder="Company Email"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+required>
+
+<br><br>
+
+<button type="submit">
+
+Create Account
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

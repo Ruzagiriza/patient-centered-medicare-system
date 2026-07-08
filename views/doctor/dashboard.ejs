@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Doctor Dashboard</title>
+
+<link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Patient-Centered Medicare System</h2>
+
+<div class="user">
+
+Welcome Dr. <strong><%= user.fullname %></strong>
+
+</div>
+
+</div>
+
+<div class="dashboard-container">
+
+<div class="sidebar">
+
+<h3>Doctor Menu</h3>
+
+<a href="/doctor">🏠 Dashboard</a>
+
+<a href="/doctor/patients">👨‍⚕️ Patients</a>
+
+<a href="#">📋 Treatment Plans</a>
+
+<a href="#">💊 Prescriptions</a>
+
+<a href="#">📹 Video Consultations</a>
+
+<a href="#">🔔 Notifications</a>
+
+<hr>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<h1>Doctor Dashboard</h1>
+
+<p>
+
+Manage patients, create treatment plans,
+monitor medication progress and conduct
+remote follow-up consultations.
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="stat">
+
+<h2><%= dashboard.patients %></h2>
+
+<p>Patients</p>
+
+</div>
+
+<div class="stat">
+
+<h2><%= dashboard.conditions %></h2>
+
+<p>Active Conditions</p>
+
+</div>
+
+<div class="stat">
+
+<h2><%= dashboard.treatmentPlans %></h2>
+
+<p>Treatment Plans</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Today's Tasks</h2>
+
+<ul>
+
+<li>Review new patient conditions.</li>
+
+<li>Create treatment plans.</li>
+
+<li>Approve refill requests.</li>
+
+<li>Conduct scheduled video consultations.</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

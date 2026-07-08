@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Patient-Centered Medicare System</h2>
+
+<div class="user">
+
+Administrator: <%= user.fullname %>
+
+</div>
+
+</div>
+
+<div class="dashboard-container">
+
+<div class="sidebar">
+
+<h3>Administrator</h3>
+
+<a href="/admin">🏠 Dashboard</a>
+
+<a href="/admin/users">👥 User Management</a>
+
+<a href="/admin/doctor/add">👨‍⚕️ Add Doctor</a>
+
+<a href="/admin/delivery/add">🚚 Add Delivery Company</a>
+
+<hr>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<h1>Administrator Dashboard</h1>
+
+<p>
+
+Manage users, doctors and delivery companies.
+
+</p>
+
+</div>
+
+<div class="cards">
+
+<div class="stat">
+
+<h2><%= stats.totalUsers %></h2>
+
+<p>Total Users</p>
+
+</div>
+
+<div class="stat">
+
+<h2><%= stats.patients %></h2>
+
+<p>Patients</p>
+
+</div>
+
+<div class="stat">
+
+<h2><%= stats.doctors %></h2>
+
+<p>Doctors</p>
+
+</div>
+
+<div class="stat">
+
+<h2><%= stats.delivery %></h2>
+
+<p>Delivery Companies</p>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>Quick Actions</h2>
+
+<div class="quick-actions">
+
+<a class="action-btn" href="/admin/users">
+
+Manage Users
+
+</a>
+
+<a class="action-btn" href="/admin/doctor/add">
+
+Add Doctor
+
+</a>
+
+<a class="action-btn" href="/admin/delivery/add">
+
+Add Delivery Company
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

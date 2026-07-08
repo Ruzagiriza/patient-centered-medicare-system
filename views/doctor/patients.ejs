@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Patients</title>
+
+<link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+<h2>Patient-Centered Medicare System</h2>
+
+<div class="user">
+
+Doctor: <%= user.fullname %>
+
+</div>
+
+</div>
+
+<div class="dashboard-container">
+
+<div class="sidebar">
+
+<h3>Doctor Menu</h3>
+
+<a href="/doctor">🏠 Dashboard</a>
+
+<a href="/doctor/patients">👨‍⚕️ Patients</a>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<h2>Registered Patients</h2>
+
+<table>
+
+<tr>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Phone</th>
+
+<th>Country</th>
+
+<th>City</th>
+
+<th>Action</th>
+
+</tr>
+
+<% if(patients.length===0){ %>
+
+<tr>
+
+<td colspan="6">
+
+No patients found.
+
+</td>
+
+</tr>
+
+<% } %>
+
+<% patients.forEach(patient=>{ %>
+
+<tr>
+
+<td><%= patient.fullname %></td>
+
+<td><%= patient.email %></td>
+
+<td><%= patient.phone || "-" %></td>
+
+<td><%= patient.country || "-" %></td>
+
+<td><%= patient.city || "-" %></td>
+
+<td>
+
+<a href="/doctor/patient/<%= patient.id %>">
+
+View
+
+</a>
+
+</td>
+
+</tr>
+
+<% }) %>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

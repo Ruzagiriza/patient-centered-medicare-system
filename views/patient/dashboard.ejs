@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Patient Dashboard</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h2>Patient-Centered Medicare System</h2>
+
+    <div class="user">
+
+        👋 Welcome, <strong><%= user.fullname %></strong>
+
+    </div>
+
+</div>
+
+<div class="dashboard-container">
+
+    <!-- ==========================
+         Sidebar
+    =========================== -->
+
+    <div class="sidebar">
+
+        <h3>Patient Menu</h3>
+
+        <a href="/patient">🏠 Dashboard</a>
+
+        <a href="/patient/profile">👤 Personal Profile</a>
+
+        <a href="/patient/medical-profile">❤️ Medical Profile</a>
+
+        <a href="/patient/conditions">🩺 My Conditions</a>
+
+        <hr>
+
+        <a href="#">💊 Treatment Plans</a>
+
+        <a href="#">📋 My Prescriptions</a>
+
+        <a href="#">📹 Video Consultation</a>
+
+        <a href="#">🔔 Medication Reminders</a>
+
+        <a href="#">🚚 Track Delivery</a>
+
+        <a href="#">📜 Medication History</a>
+
+        <hr>
+
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+    <!-- ==========================
+         Main Content
+    =========================== -->
+
+    <div class="content">
+
+        <!-- Welcome Card -->
+
+        <div class="card">
+
+            <h1>Patient Dashboard</h1>
+
+            <p>
+
+                Welcome to your medication management portal.
+
+                This system helps you continue your treatment safely,
+                predicts medication refill dates, and connects you
+                with your healthcare provider.
+
+            </p>
+
+        </div>
+
+        <!-- Statistics -->
+
+        <div class="cards">
+
+            <div class="stat">
+
+                <h2><%= dashboard.conditions %></h2>
+
+                <p>Active Conditions</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2><%= dashboard.treatmentPlans %></h2>
+
+                <p>Treatment Plans</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2><%= dashboard.refills %></h2>
+
+                <p>Pending Refills</p>
+
+            </div>
+
+            <div class="stat">
+
+                <h2><%= dashboard.notifications %></h2>
+
+                <p>Notifications</p>
+
+            </div>
+
+        </div>
+
+        <!-- Profile Completion -->
+
+        <div class="card">
+
+            <h2>Profile Completion</h2>
+
+            <h1><%= dashboard.profileCompletion %>%</h1>
+
+            <progress
+                value="<%= dashboard.profileCompletion %>"
+                max="100">
+            </progress>
+
+            <br><br>
+
+            <% if(dashboard.profileCompletion < 100){ %>
+
+                <p>
+
+                    Complete your information so your doctor can
+                    prepare your treatment plan.
+
+                </p>
+
+            <% } else { %>
+
+                <p>
+
+                    ✅ Your profile is complete.
+
+                </p>
+
+            <% } %>
+
+        </div>
+
+        <!-- Quick Actions -->
+
+        <div class="card">
+
+            <h2>Quick Actions</h2>
+
+            <div class="quick-actions">
+
+                <a class="action-btn" href="/patient/profile">
+
+                    Complete Personal Profile
+
+                </a>
+
+                <a class="action-btn" href="/patient/medical-profile">
+
+                    Medical Profile
+
+                </a>
+
+                <a class="action-btn" href="/patient/conditions">
+
+                    Manage Conditions
+
+                </a>
+
+                <a class="action-btn" href="#">
+
+                    View Treatment Plan
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Medication Status -->
+
+        <div class="card">
+
+            <h2>Medication Status</h2>
+
+            <p>
+
+                No active treatment plan yet.
+
+            </p>
+
+            <p>
+
+                Once your doctor creates a treatment plan,
+                medication reminders and refill predictions
+                will appear here automatically.
+
+            </p>
+
+        </div>
+
+        <!-- Upcoming Consultation -->
+
+        <div class="card">
+
+            <h2>Upcoming Video Consultation</h2>
+
+            <p>
+
+                No consultation scheduled.
+
+            </p>
+
+        </div>
+
+        <!-- Recent Activity -->
+
+        <div class="card">
+
+            <h2>Recent Activity</h2>
+
+            <ul>
+
+                <li>✔ Account created</li>
+
+                <li>✔ Login successful</li>
+
+                <li>Complete your profile to continue.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

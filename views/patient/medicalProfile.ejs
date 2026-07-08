@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Profile</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h2>Patient-Centered Medicare System</h2>
+
+    <div class="user">
+        Welcome <%= user.fullname %>
+    </div>
+
+</div>
+
+<div class="dashboard-container">
+
+    <div class="sidebar">
+
+        <a href="/patient">🏠 Dashboard</a>
+        <a href="/patient/profile">👤 Personal Profile</a>
+        <a href="/patient/medical-profile">❤️ Medical Profile</a>
+        <a href="/patient/conditions">🩺 My Conditions</a>
+        <a href="/logout">🚪 Logout</a>
+
+    </div>
+
+    <div class="content">
+
+        <div class="card">
+
+            <h2>Medical Profile</h2>
+
+            <p>
+                This information helps your healthcare provider
+                understand your health history.
+            </p>
+
+            <form action="/patient/medical-profile" method="POST">
+
+                <label>Blood Group</label>
+
+                <select name="blood_group">
+
+                    <option value="">Select Blood Group</option>
+
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
+
+                </select>
+
+                <label>Height (cm)</label>
+
+                <input
+                    type="number"
+                    name="height"
+                    step="0.01"
+                    required>
+
+                <label>Weight (kg)</label>
+
+                <input
+                    type="number"
+                    name="weight"
+                    step="0.01"
+                    required>
+
+                <label>Known Allergies</label>
+
+                <textarea
+                    name="allergies"
+                    rows="3"></textarea>
+
+                <label>Medical History</label>
+
+                <textarea
+                    name="medical_history"
+                    rows="5"></textarea>
+
+                <label>Insurance Provider (Optional)</label>
+
+                <input
+                    type="text"
+                    name="insurance_provider">
+
+                <br><br>
+
+                <button class="btn">
+
+                    Save Medical Profile
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
