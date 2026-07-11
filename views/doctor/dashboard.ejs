@@ -1,15 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
 
-<meta charset="UTF-8">
+    <title>Doctor Dashboard</title>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Doctor Dashboard</title>
-
-<link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
 
 </head>
 
@@ -17,103 +13,81 @@
 
 <div class="header">
 
-<h2>Patient-Centered Medicare System</h2>
+    <h2>Patient-Centered Medicare System</h2>
 
-<div class="user">
+    <div class="user">
 
-Welcome Dr. <strong><%= user.fullname %></strong>
+        Welcome Dr. <%= user.fullname %>
 
-</div>
+    </div>
 
 </div>
 
 <div class="dashboard-container">
 
-<div class="sidebar">
+    <div class="sidebar">
 
-<h3>Doctor Menu</h3>
+        <a href="/doctor">🏠 Dashboard</a>
 
-<a href="/doctor">🏠 Dashboard</a>
+        <a href="/doctor/patients">👨‍⚕️ Patients</a>
 
-<a href="/doctor/patients">👨‍⚕️ Patients</a>
+       <a href="/doctor/treatment-plans">📋 Treatment Plans</a>
 
-<a href="#">📋 Treatment Plans</a>
+        <a href="#">💊 Medication Refills</a>
 
-<a href="#">💊 Prescriptions</a>
+        <a href="#">🎥 Video Consultations</a>
 
-<a href="#">📹 Video Consultations</a>
+        <a href="/logout">🚪 Logout</a>
 
-<a href="#">🔔 Notifications</a>
+    </div>
 
-<hr>
+    <div class="content">
 
-<a href="/logout">🚪 Logout</a>
+        <div class="card">
 
-</div>
+            <h1>Doctor Dashboard</h1>
 
-<div class="content">
+            <p>Overview of today's activity.</p>
 
-<div class="card">
+        </div>
 
-<h1>Doctor Dashboard</h1>
+        <div class="cards">
 
-<p>
+            <div class="stat">
 
-Manage patients, create treatment plans,
-monitor medication progress and conduct
-remote follow-up consultations.
+                <h2><%= stats.patients %></h2>
 
-</p>
+                <p>Patients</p>
 
-</div>
+            </div>
 
-<div class="cards">
+            <div class="stat">
 
-<div class="stat">
+                <h2><%= stats.plans %></h2>
 
-<h2><%= dashboard.patients %></h2>
+                <p>Treatment Plans</p>
 
-<p>Patients</p>
+            </div>
 
-</div>
+            <div class="stat">
 
-<div class="stat">
+                <h2>0</h2>
 
-<h2><%= dashboard.conditions %></h2>
+                <p>Pending Refills</p>
 
-<p>Active Conditions</p>
+            </div>
 
-</div>
+            <div class="stat">
 
-<div class="stat">
+                <h2>0</h2>
 
-<h2><%= dashboard.treatmentPlans %></h2>
+                <p>Video Consultations</p>
 
-<p>Treatment Plans</p>
+            </div>
 
-</div>
+        </div>
 
-</div>
-
-<div class="card">
-
-<h2>Today's Tasks</h2>
-
-<ul>
-
-<li>Review new patient conditions.</li>
-
-<li>Create treatment plans.</li>
-
-<li>Approve refill requests.</li>
-
-<li>Conduct scheduled video consultations.</li>
-
-</ul>
-
-</div>
-
-</div>
+    </div>
 
 </div>
 

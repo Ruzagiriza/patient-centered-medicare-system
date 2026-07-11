@@ -1,22 +1,32 @@
-const doctorModel = require("../models/doctorModel");
+
 
 /*
 =====================================
-Dashboard
+Doctor Dashboard
 =====================================
 */
 
 exports.dashboard = async (req, res) => {
 
-    const dashboard = await doctorModel.getDashboard();
+    try {
 
-    res.render("doctor/dashboard", {
+        const stats = await doctorModel.getDashboardStats();
 
-        user: req.session.user,
+        res.render("doctor/dashboard", {
 
-        dashboard
+            user: req.session.user,
 
-    });
+            stats
+
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.send("Unable to load doctor dashboard.");
+
+    }
 
 };
 
@@ -28,13 +38,158 @@ Patient List
 
 exports.viewPatients = async (req, res) => {
 
-    const patients = await doctorModel.getPatients();
+    try {
 
-    res.render("doctor/patients", {
+        const patients = await doctorModel.getPatients();
 
-        user: req.session.user,
+        res.render("doctor/patients", {
 
-        patients
+            user: req.session.user,
+
+            patients
+
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.send("Unable to load patients.");
+
+    }
+
+};
+
+/*
+=====================================
+Patient Details
+=====================================
+*/
+
+exports.viewPatient = async (req, res) => {
+
+    try {
+
+        const patient = await doctorModel.getPatient(req.params.id);
+
+        res.render("doctor/patientDetails", {
+
+            user: req.session.user,
+
+            patient
+
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.send("Unable to load patient.");
+
+    }
+
+};const doctorModel = require("../models/doctorModel");
+
+/*
+=====================================
+Doctor Dashboard
+=====================================
+*/
+
+exports.dashboard = async (req, res) => {
+
+    try {
+
+        const stats = await doctorModel.getDashboardStats();
+
+        res.render("doctor/dashboard", {
+
+            user: req.session.user,
+
+            stats
+
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.send("Unable to load doctor dashboard.");
+
+    }
+
+};
+
+/*
+=====================================
+Patient List
+=====================================
+*/
+
+exports.viewPatients = async (req, res) => {
+
+    try {
+
+        const patients = await doctorModel.getPatients();
+
+        res.render("doctor/patients", {
+
+            user: req.session.user,
+
+            patients
+
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.send("Unable to load patients.");
+
+    }
+
+};
+
+/*
+=====================================
+Patient Details
+=====================================
+*/
+
+exports.viewPatient = async (req, res) => {
+
+    try {
+
+        const patient = await doctorModel.getPatient(req.params.id);
+
+        res.render("doctor/patientDetails", {
+
+            user: req.session.user,
+
+            patient
+
+        });
+
+    } catch (error) {
+
+        console.log(error);
+
+        res.send("Unable to load patient.");
+
+    }
+
+};
+/*
+=====================================
+Treatment Plans
+=====================================
+*/
+
+exports.viewTreatmentPlans = async (req, res) => {
+
+    res.render("doctor/treatmentPlans", {
+
+        user: req.session.user
 
     });
 
@@ -42,26 +197,32 @@ exports.viewPatients = async (req, res) => {
 
 /*
 =====================================
-Single Patient
+Show Create Treatment Plan
 =====================================
 */
 
-exports.viewPatient = async (req, res) => {
+exports.showCreatePlan = async (req, res) => {
 
-    const data = await doctorModel.getPatientRecord(
+    const patient = await doctorModel.getPatient(req.params.id);
 
-        req.params.id
-
-    );
-
-    res.render("doctor/patientDetails", {
+    res.render("doctor/createTreatmentPlan", {
 
         user: req.session.user,
 
-        patient: data.patient,
-
-        conditions: data.conditions
+        patient
 
     });
+
+};
+
+/*
+=====================================
+Create Treatment Plan
+=====================================
+*/
+
+exports.createTreatmentPlan = async (req, res) => {
+
+    res.send("Create Treatment Plan - Coming Next");
 
 };

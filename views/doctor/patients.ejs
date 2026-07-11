@@ -1,15 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
 
-<meta charset="UTF-8">
+    <title>Patients</title>
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Patients</title>
-
-<link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
 
 </head>
 
@@ -17,101 +13,90 @@
 
 <div class="header">
 
-<h2>Patient-Centered Medicare System</h2>
+    <h2>Patient-Centered Medicare System</h2>
 
-<div class="user">
+    <div class="user">
 
-Doctor: <%= user.fullname %>
+        Welcome Dr. <%= user.fullname %>
 
-</div>
+    </div>
 
 </div>
 
 <div class="dashboard-container">
 
-<div class="sidebar">
+    <div class="sidebar">
 
-<h3>Doctor Menu</h3>
+        <a href="/doctor">🏠 Dashboard</a>
 
-<a href="/doctor">🏠 Dashboard</a>
+        <a href="/doctor/patients">👨‍⚕️ Patients</a>
 
-<a href="/doctor/patients">👨‍⚕️ Patients</a>
+       <a href="/doctor/treatment-plans">📋 Treatment Plans</a>
+        <a href="#">💊 Medication Refills</a>
 
-<a href="/logout">🚪 Logout</a>
+        <a href="#">🎥 Video Consultations</a>
 
-</div>
+        <a href="/logout">🚪 Logout</a>
 
-<div class="content">
+    </div>
 
-<div class="card">
+    <div class="content">
 
-<h2>Registered Patients</h2>
+        <div class="card">
 
-<table>
+            <h2>Registered Patients</h2>
 
-<tr>
+        </div>
 
-<th>Name</th>
+        <table class="table">
 
-<th>Email</th>
+            <tr>
 
-<th>Phone</th>
+                <th>Name</th>
 
-<th>Country</th>
+                <th>Email</th>
 
-<th>City</th>
+                <th>Phone</th>
 
-<th>Action</th>
+                <th>City</th>
 
-</tr>
+                <th>Status</th>
 
-<% if(patients.length===0){ %>
+                <th>Action</th>
 
-<tr>
+            </tr>
 
-<td colspan="6">
+            <% patients.forEach(patient=>{ %>
 
-No patients found.
+            <tr>
 
-</td>
+                <td><%= patient.fullname %></td>
 
-</tr>
+                <td><%= patient.email %></td>
 
-<% } %>
+                <td><%= patient.phone %></td>
 
-<% patients.forEach(patient=>{ %>
+                <td><%= patient.city %></td>
 
-<tr>
+                <td><%= patient.status %></td>
 
-<td><%= patient.fullname %></td>
+                <td>
 
-<td><%= patient.email %></td>
+                    <a href="/doctor/patient/<%= patient.id %>">
 
-<td><%= patient.phone || "-" %></td>
+                        Open
 
-<td><%= patient.country || "-" %></td>
+                    </a>
 
-<td><%= patient.city || "-" %></td>
+                </td>
 
-<td>
+            </tr>
 
-<a href="/doctor/patient/<%= patient.id %>">
+            <% }) %>
 
-View
+        </table>
 
-</a>
-
-</td>
-
-</tr>
-
-<% }) %>
-
-</table>
-
-</div>
-
-</div>
+    </div>
 
 </div>
 

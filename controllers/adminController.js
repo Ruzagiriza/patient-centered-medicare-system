@@ -2,7 +2,7 @@ const bcrypt = require("bcrypt");
 
 const userModel = require("../models/userModel");
 const userManagementModel = require("../models/userManagementModel");
-
+const doctorManagementModel = require("../models/doctorManagementModel");
 /*
 =========================================
 Admin Dashboard
@@ -106,10 +106,12 @@ exports.createDoctor = async (req, res) => {
         const {
 
             fullname,
-
             email,
-
-            password
+            password,
+            phone,
+            specialization,
+            license_number,
+            hospital
 
         } = req.body;
 
@@ -123,7 +125,8 @@ exports.createDoctor = async (req, res) => {
 
         const hashed = await bcrypt.hash(password, 10);
 
-        await userModel.createUser(
+        // Create login account
+        const result = await userModel.createUser(
 
             fullname,
 
@@ -135,16 +138,31 @@ exports.createDoctor = async (req, res) => {
 
         );
 
+        // Create doctor's professional profile
+        await doctorManagementModel.createDoctorProfile(
+
+            result.insertId,
+
+            phone,
+
+            specialization,
+
+            license_number,
+
+            hospital
+
+        );
+
         res.redirect("/admin/users");
 
     } catch (error) {
 
-        console.log(error);
+    console.error("CREATE DOCTOR ERROR:");
+    console.error(error);
 
-        res.send("Unable to create doctor.");
+    res.status(500).send(error.message);
 
-    }
-
+}
 };
 
 /*

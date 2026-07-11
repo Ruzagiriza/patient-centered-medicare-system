@@ -1,14 +1,13 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
 
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
 
-<title>Add Doctor</title>
+    <title>Add Doctor</title>
 
-<link rel="stylesheet" href="/css/dashboard.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
 
 </head>
 
@@ -16,59 +15,119 @@
 
 <div class="header">
 
-<h2>Patient-Centered Medicare System</h2>
+    <h2>Patient-Centered Medicare System</h2>
+
+    <div class="user">
+
+        Welcome <%= user.fullname %>
+
+    </div>
 
 </div>
 
 <div class="dashboard-container">
 
-<div class="sidebar">
+    <div class="sidebar">
 
-<a href="/admin">Dashboard</a>
+        <a href="/admin">🏠 Dashboard</a>
 
-<a href="/admin/users">Users</a>
+        <a href="/admin/users">👥 Users</a>
 
-</div>
+        <a href="/admin/doctor/add">👨‍⚕️ Add Doctor</a>
 
-<div class="content">
+        <a href="/admin/delivery/add">🚚 Add Delivery Company</a>
 
-<div class="card">
+        <a href="/logout">🚪 Logout</a>
 
-<h2>Create Doctor Account</h2>
+    </div>
 
-<form action="/admin/doctor/add" method="POST">
+    <div class="content">
 
-<input
-type="text"
-name="fullname"
-placeholder="Doctor Full Name"
-required>
+        <div class="card">
 
-<input
-type="email"
-name="email"
-placeholder="Email"
-required>
+            <h2>Create Doctor Account</h2>
 
-<input
-type="password"
-name="password"
-placeholder="Password"
-required>
+            <form action="/admin/doctor/add" method="POST">
 
-<br><br>
+                <label>Full Name</label>
 
-<button type="submit">
+                <input
+                    type="text"
+                    name="fullname"
+                    placeholder="Doctor Full Name"
+                    required>
 
-Create Doctor
+                <label>Email</label>
 
-</button>
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Email Address"
+                    required>
 
-</form>
+                <label>Password</label>
 
-</div>
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Password"
+                    required>
 
-</div>
+                <label>Phone Number</label>
+
+                <input
+                    type="text"
+                    name="phone"
+                    placeholder="Phone Number"
+                    required>
+
+                <label>Medical License Number</label>
+
+                <input
+                    type="text"
+                    name="license_number"
+                    placeholder="Medical License Number"
+                    required>
+
+                <label>Specialization</label>
+
+                <select name="specialization" required>
+
+                    <option value="">Select Specialization</option>
+
+                    <option>General Practitioner</option>
+                    <option>Internal Medicine</option>
+                    <option>Cardiology</option>
+                    <option>Pediatrics</option>
+                    <option>Dermatology</option>
+                    <option>Neurology</option>
+                    <option>Orthopedics</option>
+                    <option>Gynecology</option>
+                    <option>Psychiatry</option>
+
+                </select>
+
+                <label>Hospital / Clinic</label>
+
+                <input
+                    type="text"
+                    name="hospital"
+                    placeholder="Hospital or Clinic Name"
+                    required>
+
+                <br><br>
+
+                <button type="submit">
+
+                    Create Doctor
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
 
 </div>
 

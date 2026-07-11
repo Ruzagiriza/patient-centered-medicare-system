@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>Create Treatment Plan</title>
+
+    <link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+
+<body>
+
+<div class="header">
+
+    <h2>Patient-Centered Medicare System</h2>
+
+    <div class="user">
+
+        Welcome Dr. <%= user.fullname %>
+
+    </div>
+
+</div>
+
+<div class="dashboard-container">
+
+<div class="sidebar">
+
+<a href="/doctor">🏠 Dashboard</a>
+
+<a href="/doctor/patients">👨‍⚕️ Patients</a>
+
+<a href="/doctor/treatment-plans">📋 Treatment Plans</a>
+
+<a href="#">💊 Medication Refills</a>
+
+<a href="#">🎥 Video Consultations</a>
+
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="content">
+
+<div class="card">
+
+<h2>Create Treatment Plan</h2>
+
+<p>
+
+Patient:
+
+<strong><%= patient.fullname %></strong>
+
+</p>
+
+<form action="/doctor/patient/<%= patient.id %>/create-plan" method="POST">
+
+<label>Diagnosis</label>
+
+<input
+type="text"
+name="diagnosis"
+required>
+
+<label>Clinical Notes</label>
+
+<textarea
+name="notes"
+rows="4">
+</textarea>
+
+<label>Next Review Date</label>
+
+<input
+type="date"
+name="review_date"
+required>
+
+<br><br>
+
+<button
+type="submit">
+
+Save Treatment Plan
+
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>
